@@ -24,22 +24,27 @@
 - 한 줄 설명: 가입과 결제 없이 연애 사주 풀이를 보여주는 웹 서비스의 화면
 - 기술 스택: Next.js 16(App Router), TypeScript, Tailwind CSS 4, React Hook Form, Zod, Motion, npm, GitHub Actions, Vercel
 
+## 이슈 규칙
+
+- 제목: `[타입] 문제 또는 할 일` (예: `[chore] 클라이언트 기본 설정`, `[검증] 음력 교차검증`)
+- 본문: `.github/ISSUE_TEMPLATE/task.md`의 섹션을 그 순서대로 쓴다.
+
 ## 커밋 규칙
 
-- 형식: `타입: 제목` (feat, fix, refactor, docs, chore, ci), 한 커밋에 한 가지 변경
+- 형식: `type: 설명` (feat, fix, docs, chore, refactor, test), 한 커밋에 한 가지 변경
 - 언어와 문체: 한국어, 명사형 끝맺음(~ 추가, ~ 수정)
 - 본문 사용 여부: 쓰지 않음
 - AI 공동 저자 표기 여부: 표기하지 않음
 
 ## 브랜치 규칙
 
-- 기본 브랜치:
-- 작업 브랜치 이름 형식:
+- 기본 브랜치: main
+- 작업 브랜치 이름 형식: `<type>/<이슈 번호>-<영문 kebab-case 설명>`
 
 ## PR 규칙
 
-- 제목 형식:
-- 본문에 꼭 들어갈 항목:
+- 제목 형식: `[type] 설명 - #이슈번호`
+- 본문에 꼭 들어갈 항목: `.github/PULL_REQUEST_TEMPLATE.md`의 양식을 따르고 `closes #이슈번호`를 적는다.
 
 ## 코드 스타일
 
