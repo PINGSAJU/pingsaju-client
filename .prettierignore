@@ -1,0 +1,9 @@
+.next
+out
+build
+package-lock.json
+next-env.d.ts
+AGENTS.md
+README.md
+.claude
+CLAUDE.md
