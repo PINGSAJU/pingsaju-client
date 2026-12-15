@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-noto-sans-kr), sans-serif;
+  --font-song: var(--font-song-myung), serif;
+  --font-brand: var(--font-montserrat), sans-serif;
+}
+
+@theme {
+  --color-bg-base: #0d0514;
+  --color-text-primary: #ffffff;
+  --color-text-sub: rgb(255 255 255 / 0.7);
+}
+
+body {
+  background: #050208;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
