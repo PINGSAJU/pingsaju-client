@@ -38,7 +38,9 @@
 
 ## 브랜치 규칙
 
-- 기본 브랜치: main
+- 기본 브랜치: develop
+- 배포 브랜치: main. 배포할 때만 develop을 main에 머지한다.
+- 작업 브랜치는 develop에서 따고, develop으로 PR을 올린다.
 - 작업 브랜치 이름 형식: `<type>/<이슈 번호>-<영문 kebab-case 설명>`
 
 ## PR 규칙
