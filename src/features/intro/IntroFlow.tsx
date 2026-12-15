@@ -19,9 +19,22 @@ export function IntroFlow() {
   const [muted, setMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const bedRef = useRef<HTMLAudioElement>(null);
+  const arrivedRef = useRef(false);
 
   const start = () => {
+    arrivedRef.current = false;
     setStep("enter");
+    const bed = bedRef.current;
+    if (bed) {
+      bed.muted = true;
+      bed.play().then(
+        () => {
+          if (!arrivedRef.current) bed.pause();
+          bed.muted = muted;
+        },
+        () => {},
+      );
+    }
     const video = videoRef.current;
     if (!video) return;
     video.currentTime = 0;
@@ -29,6 +42,7 @@ export function IntroFlow() {
   };
 
   const arrive = () => {
+    arrivedRef.current = true;
     videoRef.current?.pause();
     setStep("stage");
     const bed = bedRef.current;
