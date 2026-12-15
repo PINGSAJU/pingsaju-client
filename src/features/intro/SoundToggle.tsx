@@ -8,7 +8,7 @@ export function SoundToggle({ muted, onToggle }: SoundToggleProps) {
     <button
       type="button"
       onClick={onToggle}
-      aria-label={muted ? "소리 켜기" : "소리 끄기"}
+      aria-label="음소거"
       aria-pressed={muted}
       className="absolute top-4 right-4 flex size-10 items-center justify-center text-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4fb4]"
     >
