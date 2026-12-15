@@ -11,7 +11,7 @@ export function StageScreen({ active }: StageScreenProps) {
         src="/intro/room.jpg"
         alt=""
         fill
-        sizes="(max-width: 430px) 100vw, 430px"
+        sizes="calc(min(100vw, 56.25vh) * 1.35)"
         className={`origin-[50%_42%] object-cover transition-transform duration-[2000ms] ease-in ${
           active ? "scale-[1.35]" : "scale-100"
         }`}
