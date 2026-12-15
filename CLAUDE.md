@@ -22,7 +22,7 @@
 
 - 이름: 핑사주 (pingsaju-client)
 - 한 줄 설명: 가입과 결제 없이 연애 사주 풀이를 보여주는 웹 서비스의 화면
-- 기술 스택: Next.js 16(App Router), TypeScript, Tailwind CSS 4, React Hook Form, Zod, Motion, npm, GitHub Actions, Vercel
+- 기술 스택: Next.js 16(App Router), TypeScript, Tailwind CSS 4, React Hook Form, Zod, Motion, Vitest, Stryker, Playwright, npm, GitHub Actions, Vercel
 
 ## 이슈 규칙
 
@@ -48,6 +48,14 @@
 - 제목 형식: `[type] 설명 - #이슈번호`
 - 본문에 꼭 들어갈 항목: `.github/PULL_REQUEST_TEMPLATE.md`의 양식을 따르고 `closes #이슈번호`를 적는다.
 - 검사: 제목, 브랜치 이름, 본문, 커밋 메시지는 CI의 `pr-rules`가 자동으로 검사한다. `npm run check:pr`로 실행하며 규칙은 `scripts/pr-rules.mts`에 있다.
+
+## 검증 명령
+
+- `npm test`: 단위 테스트(Vitest). `npm run test:coverage`는 커버리지 기준(줄 95%, 분기 90%)을 함께 검사한다.
+- `npm run test:mutation`: 뮤테이션 테스트(Stryker). 점수가 80 미만이면 실패한다. 대상은 `stryker.config.mjs`의 `mutate`에 적는다.
+- `npm run test:e2e`: 화면 흐름 테스트(Playwright, `e2e/`). 처음 한 번 `npx playwright install chromium`이 필요하다.
+- `npm run audit:prod`: 운영 의존성의 보안 취약점(high 이상) 검사
+- 로직이 담긴 코드를 새로 만들면 단위 테스트를 같이 쓰고, 뮤테이션 테스트 대상(`mutate`)에 추가한다.
 
 ## 코드 스타일
 
