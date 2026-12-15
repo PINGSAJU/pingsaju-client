@@ -26,3 +26,76 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:coverage
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: coverage
+          path: coverage
+          if-no-files-found: ignore
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run audit:prod
+
+  bundle-size:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MAX_JS_KB: "1200"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: 번들 크기 확인
+        run: |
+          total_kb=$(find .next/static -name '*.js' -print0 | xargs -0 cat | wc -c | awk '{printf "%d", $1/1024}')
+          echo "JS 번들 합계: ${total_kb}KB (한도 ${MAX_JS_KB}KB)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$total_kb" -gt "$MAX_JS_KB" ]; then
+            echo "::error::JS 번들이 한도(${MAX_JS_KB}KB)를 넘었다"
+            exit 1
+          fi
