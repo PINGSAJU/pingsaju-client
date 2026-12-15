@@ -27,12 +27,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko">
-      <body
-        className={`${notoSansKr.variable} ${songMyung.variable} ${montserrat.variable}`}
-      >
-        {children}
-      </body>
+    <html
+      lang="ko"
+      className={`${notoSansKr.variable} ${songMyung.variable} ${montserrat.variable}`}
+    >
+      <body>{children}</body>
     </html>
   );
 }
