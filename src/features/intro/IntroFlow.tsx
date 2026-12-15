@@ -42,19 +42,19 @@ export function IntroFlow() {
   return (
     <PhoneFrame>
       <section
-        aria-hidden={step !== "stage"}
+        inert={step !== "stage"}
         className={layerClass(step === "stage")}
       >
         <StageScreen active={step === "stage"} />
       </section>
       <section
-        aria-hidden={step !== "enter"}
+        inert={step !== "enter"}
         className={layerClass(step === "enter")}
       >
         <EnterVideo videoRef={videoRef} muted={muted} onEnd={arrive} />
       </section>
       <section
-        aria-hidden={step !== "landing"}
+        inert={step !== "landing"}
         className={layerClass(step === "landing")}
       >
         <LandingScreen active={step === "landing"} onStart={start} />
