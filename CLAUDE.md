@@ -45,6 +45,7 @@
 
 - 제목 형식: `[type] 설명 - #이슈번호`
 - 본문에 꼭 들어갈 항목: `.github/PULL_REQUEST_TEMPLATE.md`의 양식을 따르고 `closes #이슈번호`를 적는다.
+- 검사: 제목, 브랜치 이름, 본문, 커밋 메시지는 CI의 `pr-rules`가 자동으로 검사한다. `npm run check:pr`로 실행하며 규칙은 `scripts/pr-rules.mts`에 있다.
 
 ## 코드 스타일
 
